@@ -1264,7 +1264,7 @@ button {
   // }
 
   .header {
-    min-height: 75px;
+    // min-height: 75px;
     padding: 2% 5%;
     flex-wrap: wrap;
   }
@@ -1562,5 +1562,156 @@ button {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
+  }
+}
+
+
+@media (max-width: 875px) {
+
+  .hero {
+    min-height: auto;
+    padding: 0px 6% 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    overflow: hidden;
+  }
+
+  .hero-copy {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    order: 1;
+  }
+
+  .hero-logo {
+    margin: 0 auto 22px;
+    gap: 5px;
+
+    img:first-child {
+      width: 95px;
+      height: 95px;
+    }
+
+    img:last-child {
+      width: 165px;
+      height: auto;
+    }
+  }
+
+  .hero-description {
+    max-width: 340px;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 auto 22px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    margin-top: 0px;
+  }
+
+  .primary-button {
+    width: fit-content;
+    justify-content: center;
+  }
+
+  .text-button {
+    text-align: center;
+  }
+
+  .hero-note {
+    margin-top: 24px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .hero-gallery {
+    order: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  // Hide side images on mobile
+  .left-photo,
+  .right-photo {
+    display: none;
+  }
+
+  .main-photo {
+    width: 100%;
+    height: 420px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .main-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .photo-caption {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+  }
+
+  .carousel-dots {
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 5px;
+  }
+
+  .hero-decoration {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .hero {
+    padding: 0px 5% 35px;
+    gap: 25px;
+  }
+
+  .hero-logo img:first-child {
+    width: 85px;
+    height: 85px;
+  }
+
+  .hero-logo img:last-child {
+    width: 150px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+    padding: 0 5px;
+  }
+
+  .main-photo {
+    height: 360px;
+  }
+
+  .hero-note {
+    font-size: 8px;
   }
 }

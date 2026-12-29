@@ -1,24 +1,8 @@
 <div class="storefront">
-
-    <!-- ANNOUNCEMENT -->
-    <!-- <div class="announcement">
-        <span>✦</span>
-        CELEBRATING THE TIMELESS BEAUTY OF INDIAN HANDLOOMS
-        <span>✦</span>
-    </div> -->
-
     <!-- HEADER -->
     <header class="header">
 
         <a href="#home" class="logo">
-            <!-- <a href="#home" class="nav-link active" (click)="closeMenu()">Home</a>
-            <a href="#collections" class="nav-link" (click)="closeMenu()">Collections</a>
-            <a href="#new-arrivals" class="nav-link" (click)="closeMenu()">New Arrivals</a>
-            <a href="#bestsellers" class="nav-link" (click)="closeMenu()">Bestsellers</a>
-            <a href="#story" class="nav-link" (click)="closeMenu()">Our Story</a>
-            <a href="#contact" class="nav-link" (click)="closeMenu()">Contact</a> -->
-            <!-- <img src="Logo/selai-bommai.png" alt="Saree Boutique Logo">
-            <img src="Logo/selai-word-tamil.png" alt="Saree Boutique Logo"> -->
         </a>
 
         <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle navigation">
@@ -66,74 +50,71 @@
     <!-- HERO -->
     <section class="hero" id="home">
 
-  <div class="hero-copy">
+        <div class="hero-copy">
 
-    <a href="#home" class="hero-logo">
-      <img src="/Logo/selai-bommai.png" alt="Selai Bommai logo">
-      <img src="/Logo/selai-word-tamil.png" alt="Selai Bommai Tamil wordmark">
-    </a>
+            <a href="#home" class="hero-logo">
+                <img src="/Logo/selai-bommai.png" alt="Selai Bommai logo">
+                <img src="/Logo/selai-word-tamil.png" alt="Selai Bommai Tamil wordmark">
+            </a>
 
-    <p class="hero-description">
-      Discover exquisite sarees that celebrate Indian
-      craftsmanship, heritage and the timeless elegance
-      of every woman.
-    </p>
+            <p class="hero-description">
+                Discover exquisite sarees that celebrate Indian
+                craftsmanship, heritage and the timeless elegance
+                of every woman.
+            </p>
 
-    <div class="hero-buttons">
-      <a href="#collections" class="primary-button">
-        EXPLORE COLLECTION <span>↗</span>
-      </a>
+            <div class="hero-buttons">
+                <a href="#collections" class="primary-button">
+                    EXPLORE COLLECTION <span>↗</span>
+                </a>
 
-      <a href="#story" class="text-button">
-        Discover our story
-      </a>
-    </div>
+                <a href="#story" class="text-button">
+                    Discover our story
+                </a>
+            </div>
 
-    <div class="hero-note">
-      <span></span>
-      CRAFTED WITH HERITAGE · WORN WITH PRIDE
-    </div>
+            <div class="hero-note">
+                <span></span>
+                CRAFTED WITH HERITAGE · WORN WITH PRIDE
+            </div>
 
-  </div>
+        </div>
 
-  <!-- HERO GALLERY -->
-  <div class="hero-gallery">
+        <!-- HERO GALLERY -->
+        <div class="hero-gallery">
 
-    <div class="side-photo left-photo">
-      <img [src]="leftImage" alt="Traditional saree collection">
-    </div>
+            <div class="side-photo left-photo">
+                <img [src]="leftImage" alt="Traditional saree collection">
+            </div>
 
-    <div class="main-photo">
-      <img [src]="mainImage" alt="Featured silk saree">
+            <div class="main-photo">
+                <img [src]="mainImage" alt="Featured silk saree">
 
-      <div class="photo-caption">
-        <span>THE HERITAGE EDIT</span>
-        <span>01 / 06</span>
-      </div>
+                <div class="photo-caption">
+                    <span>THE HERITAGE EDIT</span>
+                    <span>01 / 06</span>
+                </div>
 
-      <div class="photo-frame"></div>
-    </div>
+                <div class="photo-frame"></div>
+            </div>
 
-    <div class="side-photo right-photo">
-      <img [src]="rightImage" alt="Traditional silk saree">
-    </div>
+            <div class="side-photo right-photo">
+                <img [src]="rightImage" alt="Traditional silk saree">
+            </div>
 
-    <div class="carousel-dots">
-      @for (slide of slides; track $index; let i = $index) {
-        <button
-          class="dot"
-          [class.active]="currentSlide === i"
-          (click)="changeSlide(i)"
-          [attr.aria-label]="'Go to slide ' + (i + 1)">
-        </button>
-      }
-    </div>
+            <div class="carousel-dots">
+                @for (slide of slides; track $index; let i = $index) {
+                <button class="dot" [class.active]="currentSlide === i" (click)="changeSlide(i)"
+                    [attr.aria-label]="'Go to slide ' + (i + 1)">
+                </button>
+                }
+            </div>
 
-  </div>
+        </div>
 
-  <div class="hero-decoration">✳</div>
+        <div class="hero-decoration">✳</div>
 
-</section>
+    </section>
 
     <!-- BRAND STRIP -->
     <section class="brand-strip">

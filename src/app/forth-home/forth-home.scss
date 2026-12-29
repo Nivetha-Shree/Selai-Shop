@@ -47,13 +47,174 @@ img {
   align-items: center;
   justify-content: space-between;
   background: var(--cream);
+  border-bottom: 1px solid #eee7dc;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+
+  img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+}
+
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  background: #FFFFFF;
+  z-index: 1000;
+}
+
+/* DESKTOP NAVIGATION */
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+
+  a {
+    text-decoration: none;
+    color: #444978;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+
+    &:hover {
+      color: #EEAA3B;
+    }
+  }
+}
+
+/* NAV ICONS */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  a {
+    color: #444978;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  button {
+    background: transparent;
+    border: none;
+    color: #444978;
+    font-size: 25px;
+    cursor: pointer;
+  }
+}
+
+/* MOBILE MENU BUTTON */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid #EEAA3B;
+  color: #444978;
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+/* HIDE MOBILE SHOP ON DESKTOP */
+.mobile-shop {
+  display: none;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 875px) {
+
+  .navbar {
+    min-height: 75px;
+    padding: 10px 5%;
+  }
+
+  .brand {
+    img:first-child {
+      width: 43px;
+      height: 43px;
+    }
+
+    img:last-child {
+      width: 95px;
+    }
+  }
+
+  /* HAMBURGER BUTTON */
+  .menu-toggle {
+    display: flex;
+    margin-left: auto;
+  }
+
+  /* MOBILE DROPDOWN */
+  .navbar nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 22px 6%;
+    background: #FFFFFF;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    border-top: 1px solid #EEAA3B;
+    box-shadow: 0 8px 18px rgba(68, 73, 120, 0.10);
+
+    a {
+      width: 100%;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(68, 73, 120, 0.12);
+      font-size: 13px;
+    }
+
+    &.open {
+      display: flex;
+    }
+  }
+
+  .nav-icons {
+    display: none;
+  }
+
+  .mobile-shop {
+    display: block;
+  }
+}
+
+
+
 .logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 34px;
-  letter-spacing: 7px;
-  font-weight: 600;
+  display: grid;
+  grid-template-columns: 1.05fr 2.95fr;
+}
+
+.logo img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  // margin-bottom: 5px;
+  object-position: center;
 }
 
 .logo span {
@@ -70,13 +231,19 @@ img {
 .nav-icons a {
   font-size: 10px;
   letter-spacing: 1.5px;
+  transition: color .3s;
 }
 
-.nav-icons {
-  display: flex;
-  align-items: center;
-  gap: 20px;
+.navbar nav a:hover,
+.navbar nav a.active {
+  color: var(--gold);
 }
+
+// .nav-icons {
+//   display: flex;
+//   align-items: center;
+//   gap: 20px;
+// }
 
 .nav-icons button {
   border: 0;

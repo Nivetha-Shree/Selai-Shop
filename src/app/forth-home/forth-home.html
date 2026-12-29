@@ -1,29 +1,43 @@
 
-<!-- ANNOUNCEMENT -->
-<div class="announcement">
-  A LITTLE HERITAGE, A LOT OF LOVE ✦ FREE SHIPPING ON SELECT ORDERS
-</div>
-
-<!-- NAVBAR -->
 <header class="navbar">
-  <div class="logo">SELAI<span>®</span></div>
 
-  <nav>
-    <a href="/first-home" >First Design</a>
-    <a href="/second-home" >Second Design</a>
-    <a href="/third-home" >Third Design</a>
-    <a href="/fourth-home" >Fourth Design</a>
-    <a href="/fifth-home" >Fifth Design</a>
-    <!-- <a href="#home">HOME</a>
-    <a href="#collections">COLLECTIONS</a>
-    <a href="#story">OUR STORY</a>
-    <a href="#contact">CONTACT</a> -->
+  <!-- BRAND LOGO -->
+  <a href="#home" class="brand">
+    <img src="/Logo/selai-bommai.png" alt="Selai Handloom Logo">
+    <img src="/Logo/selai-word-tamil.png" alt="Selai Handloom Text Logo">
+  </a>
+
+  <!-- NAVIGATION LINKS -->
+  <nav [class.open]="menuOpen">
+    <a href="/first-home" (click)="closeMenu()">First Design</a>
+    <a href="/second-home" (click)="closeMenu()">Second Design</a>
+    <a href="/third-home" (click)="closeMenu()">Third Design</a>
+    <a href="/fourth-home" (click)="closeMenu()">Fourth Design</a>
+    <a href="/fifth-home" (click)="closeMenu()">Fifth Design</a>
+
+    <!-- Shop link for mobile menu -->
+    <a href="#products" class="mobile-shop" (click)="closeMenu()">
+      SHOP ↗
+    </a>
   </nav>
 
+  <!-- DESKTOP NAV ICONS -->
   <div class="nav-icons">
     <a href="#products">SHOP ↗</a>
     <button aria-label="Shopping bag">♡</button>
   </div>
+
+  <!-- MOBILE MENU BUTTON -->
+  <button
+    class="menu-toggle"
+    (click)="menuOpen = !menuOpen"
+    [attr.aria-expanded]="menuOpen"
+    aria-label="Toggle navigation menu">
+
+    <span>{{ menuOpen ? '✕' : '☰' }}</span>
+
+  </button>
+
 </header>
 
 <!-- HERO -->

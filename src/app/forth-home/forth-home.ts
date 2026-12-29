@@ -7,11 +7,11 @@ import { Component } from '@angular/core';
   templateUrl: './forth-home.html',
 })
 export class ForthHome {
-  
+
   menuOpen = false;
 
-  toggleMenu() {
-    this.menuOpen = !this.menuOpen;
+  closeMenu() {
+    this.menuOpen = false;
   }
 
 }
