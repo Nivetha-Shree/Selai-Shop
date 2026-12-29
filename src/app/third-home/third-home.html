@@ -1,0 +1,184 @@
+<!-- <app-first-home></app-first-home> -->
+<!-- <app-second-home></app-second-home> -->
+<!-- HERO SECTION -->
+<section class="hero">
+
+  <div class="hero-image">
+    <img src="saree-model.jpg" alt="Woman wearing an elegant golden saree" />
+
+    <div class="brand-logo">SELAI SHOP</div>
+
+    <div class="image-caption">
+      THE ART OF TIMELESS TRADITION
+    </div>
+  </div>
+
+  <div class="hero-content">
+
+    <button class="menu-button" (click)="toggleMenu()">
+      {{ menuOpen ? '×' : '☰' }}
+    </button>
+
+    <nav class="menu" *ngIf="menuOpen">
+      <a href="/first-home" (click)="toggleMenu()">First Design</a>
+    <a href="/second-home" (click)="toggleMenu()">Second Design</a>
+    <a href="/third-home" (click)="toggleMenu()">Third Design</a>
+    <a href="/fourth-home" (click)="toggleMenu()">Fourth Design</a>
+    <a href="/fifth-home" (click)="toggleMenu()">Fifth Design</a>
+      <!-- <a href="#home" (click)="toggleMenu()">Home</a>
+      <a href="#collection" (click)="toggleMenu()">Collection</a>
+      <a href="#story" (click)="toggleMenu()">Our Story</a> -->
+    </nav>
+
+    <div class="hero-text">
+      <span class="eyebrow">TIMELESS WEAVES. ETERNAL STORIES.</span>
+
+      <h1>
+        Some stories<br>
+        are not told.<br>
+        They are worn.
+      </h1>
+
+      <p>
+        A celebration of heritage, the beauty of craftsmanship,
+        and the stories woven into every thread.
+      </p>
+
+      <a href="#collection" class="text-link">
+        EXPLORE THE COLLECTION
+      </a>
+    </div>
+
+    <div class="hero-bottom">
+      <span>TRADITION, WOVEN WITH LOVE</span>
+      <span>EST. WITH HERITAGE</span>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- NAVIGATION STRIP -->
+<header class="main-header">
+  <div class="header-logo">SELAI SHOP</div>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#collection">COLLECTION</a>
+    <a href="#story">OUR STORY</a>
+  </nav>
+
+  <span class="header-right">HANDCRAFTED WITH LOVE</span>
+</header>
+
+
+<!-- COLLECTION SECTION -->
+<section class="collection" id="collection">
+
+  <div class="section-heading">
+    <span class="eyebrow">01 / THE COLLECTION</span>
+
+    <h2>Heirlooms, in the making.</h2>
+
+    <p>
+      Discover the timeless beauty of Indian handlooms,
+      where every thread carries a story of heritage,
+      artistry and tradition.
+    </p>
+  </div>
+
+
+  <div class="collection-grid">
+
+    <!-- LEFT IMAGE -->
+    <div class="collection-image">
+
+      <img
+        src="saree.jpg"
+        alt="Traditional silk saree collection"
+      />
+
+      <div class="image-details">
+        <div>
+          <h3>The Mulligai Silk</h3>
+          <p>
+            Poetry in every fold. Elegance in every weaving.
+          </p>
+        </div>
+
+        <span>01 / 03</span>
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT CONTENT -->
+    <div class="collection-content">
+
+      <div class="decorative-shape"></div>
+
+      <span class="eyebrow">THE BEAUTY IS IN THE DETAIL</span>
+
+      <h2>
+        A quieter kind<br>
+        of opulence.
+      </h2>
+
+      <p>
+        Sometimes luxury doesn't need to announce itself.
+        It lives in the delicate details, the richness of
+        the fabric, and the feeling of wearing something
+        truly special.
+      </p>
+
+      <a href="#story" class="text-link dark-link">
+        DISCOVER OUR CRAFT
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- BRAND STORY SECTION -->
+<section class="story" id="story">
+
+  <span class="eyebrow">MORE THAN A LABEL. A LEGACY.</span>
+
+  <h2>
+    Not just a saree. A<br>
+    sense of belonging.
+  </h2>
+
+  <p>
+    Every weave holds a memory. Every drape carries a legacy.
+    We bring together generations of craftsmanship and
+    timeless design to create pieces that stay with you forever.
+  </p>
+
+  <a href="#collection" class="story-link">
+    EXPLORE THE WORLD OF SELAI SHOP
+  </a>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-logo">SELAI SHOP</div>
+
+  <div class="footer-links">
+    <a href="#collection">THE COLLECTION</a>
+    <a href="#story">OUR STORY</a>
+    <a href="#home">CONTACT</a>
+  </div>
+
+  <span class="copyright">
+    © SELAI SHOP 2026
+  </span>
+
+</footer>

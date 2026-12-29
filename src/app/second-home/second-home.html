@@ -1,0 +1,471 @@
+<div class="announcement">
+  <span>CRAFTED SLOWLY. WORN FOREVER.</span>
+  <span>COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹5,000</span>
+</div>
+
+<header class="header">
+
+  <button class="mobile-menu" (click)="closeMenu()" aria-label="Toggle menu">
+    ☰
+  </button>
+
+  <nav class="nav-left" [class.show]="menuOpen">
+    <a href="/first-home" (click)="closeMenu()">First Design</a>
+    <a href="/second-home" (click)="closeMenu()">Second Design</a>
+    <a href="/third-home" (click)="closeMenu()">Third Design</a>
+    <a href="/fourth-home" (click)="closeMenu()">Fourth Design</a>
+    <a href="/fifth-home" (click)="closeMenu()">Fifth Design</a>
+    <!-- <a href="#collections" (click)="closeMenu()">COLLECTIONS</a>
+    <a href="#craft" (click)="closeMenu()">OUR CRAFT</a>
+    <a href="#story" (click)="closeMenu()">OUR STORY</a> -->
+  </nav>
+
+  <a href="#" class="brand">
+    <span class="brand-symbol">Selai</span>
+    <span class="brand-name">Shop</span>
+    <span class="brand-subtitle">THE ART OF THE DRAPE</span>
+  </a>
+
+  <div class="nav-right">
+    <a href="#shop" class="search-link">DISCOVER</a>
+    <button class="bag-button" (click)="addToBag()">
+      BAG <span>{{ cartCount }}</span>
+    </button>
+  </div>
+
+</header>
+
+<main>
+
+  <section class="hero">
+
+    <div class="hero-copy">
+      <span class="eyebrow">
+        <span class="tiny-line"></span>
+        AN ODE TO INDIAN TEXTILES
+      </span>
+
+      <h1>
+        Woven in<br>
+        <em>tradition.</em><br>
+        Made for<br>
+        <span>today.</span>
+      </h1>
+
+      <p>
+        A thoughtful collection of handwoven sarees,
+        shaped by heritage, crafted by hand and
+        cherished for generations.
+      </p>
+
+      <a href="#collections" class="text-link">
+        EXPLORE THE COLLECTION <span>↗</span>
+      </a>
+
+      <div class="hero-footnote">
+        <span>01 — 06</span>
+        <span>THE HERITAGE COLLECTION</span>
+      </div>
+    </div>
+
+    <div class="hero-art">
+
+      <div class="arch-frame">
+        <img
+          src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1200&q=90"
+          alt="Indian saree fashion editorial">
+      </div>
+
+      <div class="arch-outline"></div>
+
+      <div class="hero-caption">
+        <span>FIG. 01</span>
+        <span>THE BEAUTY OF SLOW CRAFT</span>
+      </div>
+
+      <div class="hero-emblem">
+        <span>✳</span>
+        <small>MADE</small>
+        <small>WITH</small>
+        <small>CARE</small>
+      </div>
+
+      <div class="vertical-caption">
+        A LEGACY IN EVERY THREAD
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="introduction">
+
+    <div class="intro-symbol">
+      <span>✳</span>
+    </div>
+
+    <span class="eyebrow">A DIFFERENT KIND OF BEAUTY</span>
+
+    <h2>
+      Not made for a moment.<br>
+      <em>Made to become a memory.</em>
+    </h2>
+
+    <p>
+      We believe the beauty of a saree lies beyond its appearance.
+      It lives in the hands that weave it, the traditions it carries
+      and the stories it becomes part of.
+    </p>
+
+  </section>
+
+  <section class="collections section" id="collections">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">01 / DISCOVER OUR WORLD</span>
+        <h2>Collections with <em>character.</em></h2>
+      </div>
+
+      <a href="#shop" class="text-link">
+        VIEW ALL <span>↗</span>
+      </a>
+    </div>
+
+    <div class="collection-layout">
+
+      <a href="#shop" class="collection-item collection-large">
+        <div class="collection-photo">
+          <img
+            src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=1000&q=85"
+            alt="Handwoven saree collection">
+        </div>
+
+        <div class="collection-meta">
+          <span>01 — THE CLASSICS</span>
+          <span>↗</span>
+        </div>
+
+        <h3>Heirloom<br>Silks</h3>
+        <p>Tradition in its most beautiful form.</p>
+      </a>
+
+      <a href="#shop" class="collection-item collection-middle">
+        <div class="collection-photo">
+          <img
+            src="https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=900&q=85"
+            alt="Contemporary Indian saree">
+        </div>
+
+        <div class="collection-meta">
+          <span>02 — LIGHT & AIRY</span>
+          <span>↗</span>
+        </div>
+
+        <h3>Everyday<br>Elegance</h3>
+        <p>For the little moments that matter.</p>
+      </a>
+
+      <a href="#shop" class="collection-item collection-last">
+        <div class="collection-photo">
+          <img
+            src="https://images.unsplash.com/photo-1610030469668-8e9f641aaf20?w=900&q=85"
+            alt="Festive saree collection">
+        </div>
+
+        <div class="collection-meta">
+          <span>03 — THE CELEBRATIONS</span>
+          <span>↗</span>
+        </div>
+
+        <h3>Festive<br>Stories</h3>
+        <p>For the days that stay with you.</p>
+      </a>
+
+    </div>
+
+  </section>
+
+  <section class="architecture-divider">
+
+    <div class="pillar pillar-left">
+      <span></span>
+    </div>
+
+    <div class="architecture-content">
+      <span class="eyebrow">INSPIRED BY TIMELESS CRAFT</span>
+      <h2>Beauty lives in the <em>details.</em></h2>
+      <p>Every thread holds a story. Every weave carries a legacy.</p>
+      <span class="ornament">✳ &nbsp; ✳ &nbsp; ✳</span>
+    </div>
+
+    <div class="pillar pillar-right">
+      <span></span>
+    </div>
+
+  </section>
+
+  <section class="shop section" id="shop">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">02 / THOUGHTFULLY SELECTED</span>
+        <h2>New arrivals, <em>old souls.</em></h2>
+      </div>
+
+      <p class="heading-description">
+        Pieces that feel familiar, yet bring
+        something entirely new to your wardrobe.
+      </p>
+    </div>
+
+    <div class="filter-list">
+      @for (category of categories; track category) {
+        <button
+          [class.active]="activeCategory === category"
+          (click)="setCategory(category)">
+          {{ category }}
+        </button>
+      }
+    </div>
+
+    <div class="product-grid">
+
+      @for (saree of filteredSarees; track saree.id) {
+
+        <article class="product-card">
+
+          <div class="product-image">
+            <img [src]="saree.image" [alt]="saree.name">
+
+            @if (saree.tag) {
+              <span class="product-tag">{{ saree.tag }}</span>
+            }
+
+            <button
+              class="heart-button"
+              [class.liked]="isWishlisted(saree.id)"
+              (click)="toggleWishlist(saree.id)"
+              [attr.aria-label]="isWishlisted(saree.id) ? 'Remove from wishlist' : 'Add to wishlist'">
+              {{ isWishlisted(saree.id) ? '♥' : '♡' }}
+            </button>
+
+            <button class="quick-add" (click)="addToBag()">
+              ADD TO BAG +
+            </button>
+          </div>
+
+          <div class="product-details">
+            <div>
+              <h3>{{ saree.name }}</h3>
+              <p>{{ saree.description }}</p>
+            </div>
+
+            <span class="price">
+              ₹{{ saree.price.toLocaleString('en-IN') }}
+            </span>
+          </div>
+
+        </article>
+
+      } @empty {
+        <p class="empty-state">More beautiful pieces are coming soon.</p>
+      }
+
+    </div>
+
+    <div class="shop-more">
+      <a href="#collections" class="outlined-link">
+        DISCOVER ALL SAREES &nbsp; ↗
+      </a>
+    </div>
+
+  </section>
+
+  <section class="craft-section" id="craft">
+
+    <div class="craft-image">
+      <img
+        src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?w=1200&q=90"
+        alt="Traditional textile craftsmanship">
+
+      <span class="image-note">THE ART OF MAKING</span>
+    </div>
+
+    <div class="craft-copy">
+
+      <span class="eyebrow">03 / BEHIND THE THREADS</span>
+
+      <h2>
+        Hands that<br>
+        weave <em>history.</em>
+      </h2>
+
+      <p>
+        Behind every beautiful saree is a process that cannot be rushed.
+        From the first thread to the final border, traditional weaving
+        is an expression of patience, precision and generations of skill.
+      </p>
+
+      <p>
+        We celebrate the makers, the materials and the little
+        imperfections that make handcrafted textiles extraordinary.
+      </p>
+
+      <a href="#story" class="text-link">
+        DISCOVER OUR CRAFT <span>↗</span>
+      </a>
+
+      <div class="craft-decoration">
+        <span>✳</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="story-section" id="story">
+
+    <div class="story-heading">
+      <span class="eyebrow">04 / OUR PHILOSOPHY</span>
+      <h2>A little closer to<br><em>where we began.</em></h2>
+    </div>
+
+    <div class="story-content">
+
+      <div class="story-arch">
+        <img
+          src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900&q=85"
+          alt="Indian textile heritage">
+      </div>
+
+      <div class="story-text">
+        <span class="story-number">THE AARANYA STORY</span>
+
+        <h3>Rooted in heritage.<br>Open to tomorrow.</h3>
+
+        <p>
+          Our inspiration comes from the places where time seems to slow
+          down — from the rhythm of a loom, the geometry of ancient
+          architecture and the beauty of everyday Indian traditions.
+        </p>
+
+        <p>
+          We bring these influences into a contemporary collection
+          designed to be worn, loved and passed on.
+        </p>
+
+        <a href="#collections" class="text-link">
+          EXPLORE OUR WORLD <span>↗</span>
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="look-section">
+
+    <div class="look-heading">
+      <span class="eyebrow">05 / THE ART OF WEARING</span>
+      <h2>Stories, styled <em>your way.</em></h2>
+      <p>Little inspirations for making every drape your own.</p>
+    </div>
+
+    <div class="look-grid">
+
+      <div class="look-image look-one">
+        <img
+          src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=900&q=85"
+          alt="Saree styling inspiration">
+        <span>01 / THE CLASSIC DRAPE</span>
+      </div>
+
+      <div class="look-image look-two">
+        <img
+          src="https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=900&q=85"
+          alt="Indian fashion styling">
+        <span>02 / THE MODERN HEIRLOOM</span>
+      </div>
+
+      <div class="look-image look-three">
+        <img
+          src="https://images.unsplash.com/photo-1610030469668-8e9f641aaf20?w=900&q=85"
+          alt="Contemporary saree styling">
+        <span>03 / THE FESTIVE EDIT</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="newsletter">
+
+    <div class="newsletter-emblem">✳</div>
+
+    <span class="eyebrow">LETTERS FROM AARANYA</span>
+
+    <h2>Stay a little <em>closer.</em></h2>
+
+    <p>
+      New collections, stories from our makers
+      and thoughtful notes from our world.
+    </p>
+
+    <form class="newsletter-form" (submit)="$event.preventDefault()">
+      <input
+        type="email"
+        placeholder="YOUR EMAIL ADDRESS"
+        aria-label="Your email address"
+        required>
+
+      <button type="submit">SUBSCRIBE ↗</button>
+    </form>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+
+  <div class="footer-main">
+
+    <div class="footer-brand">
+      <span class="footer-symbol">ஶ்ரீ</span>
+      <h2>AARANYA</h2>
+      <p>The art of the drape.</p>
+      <span class="footer-mantra">CRAFTED WITH CARE · WORN WITH LOVE</span>
+    </div>
+
+    <div class="footer-column">
+      <h4>EXPLORE</h4>
+      <a href="#collections">Collections</a>
+      <a href="#shop">Shop all</a>
+      <a href="#craft">Our craft</a>
+      <a href="#story">Our story</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>ASSISTANCE</h4>
+      <a href="#">Contact us</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">FAQs</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>FOLLOW OUR JOURNEY</h4>
+      <a href="#">Instagram ↗</a>
+      <a href="#">Pinterest ↗</a>
+      <a href="#">Facebook ↗</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 AARANYA</span>
+    <span>MADE WITH RESPECT FOR CRAFT & CULTURE</span>
+    <span>INDIA</span>
+  </div>
+
+</footer>

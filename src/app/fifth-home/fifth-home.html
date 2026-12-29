@@ -1,0 +1,531 @@
+<div class="storefront">
+
+    <!-- ANNOUNCEMENT -->
+    <!-- <div class="announcement">
+        <span>✦</span>
+        CELEBRATING THE TIMELESS BEAUTY OF INDIAN HANDLOOMS
+        <span>✦</span>
+    </div> -->
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="#home" class="logo">
+            <!-- <a href="#home" class="nav-link active" (click)="closeMenu()">Home</a>
+            <a href="#collections" class="nav-link" (click)="closeMenu()">Collections</a>
+            <a href="#new-arrivals" class="nav-link" (click)="closeMenu()">New Arrivals</a>
+            <a href="#bestsellers" class="nav-link" (click)="closeMenu()">Bestsellers</a>
+            <a href="#story" class="nav-link" (click)="closeMenu()">Our Story</a>
+            <a href="#contact" class="nav-link" (click)="closeMenu()">Contact</a> -->
+            <!-- <img src="Logo/selai-bommai.png" alt="Saree Boutique Logo">
+            <img src="Logo/selai-word-tamil.png" alt="Saree Boutique Logo"> -->
+        </a>
+
+        <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle navigation">
+            {{ menuOpen ? '✕' : '☰' }}
+        </button>
+
+        <nav class="navigation" [class.open]="menuOpen">
+
+            <a href="/first-home" class="nav-link active" (click)="closeMenu()">First Design</a>
+            <a href="/second-home" class="nav-link" (click)="closeMenu()">Second Design</a>
+            <a href="/third-home" class="nav-link" (click)="closeMenu()">Third Design</a>
+            <a href="/fourth-home" class="nav-link" (click)="closeMenu()">Fourth Design</a>
+            <a href="/fifth-home" class="nav-link" (click)="closeMenu()">Fifth Design</a>
+
+            <div class="header-actions">
+
+                <button class="icon-button" (click)="toggleSearch()" aria-label="Search">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="10.8" cy="10.8" r="7.2" />
+                        <path d="M16 16L22 22" />
+                    </svg>
+                </button>
+
+                <button class="icon-button cart-button" aria-label="Shopping bag" (click)="addToCart(products[0])">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 8h14l1 13H4L5 8Z" />
+                        <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+                    </svg>
+                    <span class="cart-count">{{ cartCount }}</span>
+                </button>
+
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- SEARCH -->
+    @if (searchOpen) {
+    <div class="search-panel">
+        <input type="search" placeholder="Search your favourite saree..." [(ngModel)]="searchTerm">
+        <a href="#new-arrivals" (click)="toggleSearch()">VIEW RESULTS ↗</a>
+    </div>
+    }
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+  <div class="hero-copy">
+
+    <a href="#home" class="hero-logo">
+      <img src="/Logo/selai-bommai.png" alt="Selai Bommai logo">
+      <img src="/Logo/selai-word-tamil.png" alt="Selai Bommai Tamil wordmark">
+    </a>
+
+    <p class="hero-description">
+      Discover exquisite sarees that celebrate Indian
+      craftsmanship, heritage and the timeless elegance
+      of every woman.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#collections" class="primary-button">
+        EXPLORE COLLECTION <span>↗</span>
+      </a>
+
+      <a href="#story" class="text-button">
+        Discover our story
+      </a>
+    </div>
+
+    <div class="hero-note">
+      <span></span>
+      CRAFTED WITH HERITAGE · WORN WITH PRIDE
+    </div>
+
+  </div>
+
+  <!-- HERO GALLERY -->
+  <div class="hero-gallery">
+
+    <div class="side-photo left-photo">
+      <img [src]="leftImage" alt="Traditional saree collection">
+    </div>
+
+    <div class="main-photo">
+      <img [src]="mainImage" alt="Featured silk saree">
+
+      <div class="photo-caption">
+        <span>THE HERITAGE EDIT</span>
+        <span>01 / 06</span>
+      </div>
+
+      <div class="photo-frame"></div>
+    </div>
+
+    <div class="side-photo right-photo">
+      <img [src]="rightImage" alt="Traditional silk saree">
+    </div>
+
+    <div class="carousel-dots">
+      @for (slide of slides; track $index; let i = $index) {
+        <button
+          class="dot"
+          [class.active]="currentSlide === i"
+          (click)="changeSlide(i)"
+          [attr.aria-label]="'Go to slide ' + (i + 1)">
+        </button>
+      }
+    </div>
+
+  </div>
+
+  <div class="hero-decoration">✳</div>
+
+</section>
+
+    <!-- BRAND STRIP -->
+    <section class="brand-strip">
+
+        <div>✦ HANDPICKED WEAVES</div>
+        <span></span>
+        <div>✦ TIMELESS CRAFTSMANSHIP</div>
+        <span></span>
+        <div>✦ ROOTED IN HERITAGE</div>
+
+    </section>
+
+    <!-- COLLECTIONS -->
+    <section class="section collections-section" id="collections">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">EXPLORE OUR WORLD</p>
+                <h2>Collections that <em>inspire.</em></h2>
+            </div>
+
+            <p class="section-description">
+                Every weave has a story. Find the one that speaks to you.
+            </p>
+        </div>
+
+        <div class="category-grid">
+
+            @for (category of categories; track category.name) {
+            <a href="#new-arrivals" class="category-card">
+
+                <div class="category-image">
+                    <img [src]="category.image" [alt]="category.name">
+                    <div class="category-overlay">
+                        <span>EXPLORE COLLECTION ↗</span>
+                    </div>
+                </div>
+
+                <div class="category-info">
+                    <div>
+                        <p>{{ category.subtitle }}</p>
+                        <h3>{{ category.name }}</h3>
+                    </div>
+                    <span class="category-arrow">↗</span>
+                </div>
+
+            </a>
+            }
+
+        </div>
+
+    </section>
+
+    <!-- NEW ARRIVALS -->
+    <section class="section arrivals-section" id="new-arrivals">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">JUST ARRIVED</p>
+                <h2>Fresh from the <em>looms.</em></h2>
+            </div>
+
+            <a href="#new-arrivals" class="view-all">
+                VIEW ALL PRODUCTS ↗
+            </a>
+        </div>
+
+        <div class="product-grid">
+
+            @for (product of filteredProducts; track product.id) {
+
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    <img [src]="product.image" [alt]="product.name">
+
+                    @if (product.badge) {
+                    <span class="product-badge">{{ product.badge }}</span>
+                    }
+
+                    <button class="wishlist" [class.selected]="isWishlisted(product.id)"
+                        (click)="toggleWishlist(product.id)"
+                        [attr.aria-label]="isWishlisted(product.id) ? 'Remove from wishlist' : 'Add to wishlist'">
+                        {{ isWishlisted(product.id) ? '♥' : '♡' }}
+                    </button>
+
+                    <button class="quick-add" (click)="addToCart(product)">
+                        ADD TO BAG <span>+</span>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+                    <p class="product-category">{{ product.category }}</p>
+                    <h3>{{ product.name }}</h3>
+                    <p class="product-price">
+                        ₹{{ product.price.toLocaleString('en-IN') }}
+                    </p>
+                </div>
+
+            </article>
+
+            }
+
+            @if (filteredProducts.length === 0) {
+            <p class="no-results">No matching sarees found. Try another search.</p>
+            }
+
+        </div>
+
+    </section>
+
+    <!-- SIGNATURE COLLECTION -->
+    <section class="signature-section">
+
+        <div class="signature-image">
+            <img src="saree.jpg" alt="Signature traditional Indian silk saree">
+            <span class="image-number">01 — THE SIGNATURE EDITION</span>
+        </div>
+
+        <div class="signature-content">
+
+            <p class="eyebrow">THE SIGNATURE COLLECTION</p>
+
+            <h2>
+                More than a saree.<br>
+                <em>A piece of heritage.</em>
+            </h2>
+
+            <p>
+                Some creations are more than beautiful garments.
+                They carry generations of artistry, stories of
+                skilled hands and the timeless spirit of Indian
+                craftsmanship.
+            </p>
+
+            <p>
+                Discover our carefully curated signature
+                collection, where every detail celebrates
+                tradition and individuality.
+            </p>
+
+            <a href="#collections" class="primary-button">
+                DISCOVER THE COLLECTION ↗
+            </a>
+
+            <div class="signature-decoration">✳</div>
+
+        </div>
+
+    </section>
+
+    <!-- BESTSELLERS -->
+    <section class="section bestseller-section" id="bestsellers">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">LOVED BY MANY</p>
+                <h2>Our most loved <em>creations.</em></h2>
+            </div>
+
+            <a href="#bestsellers" class="view-all">
+                EXPLORE BESTSELLERS ↗
+            </a>
+        </div>
+
+        <div class="product-grid">
+
+            @for (product of bestsellers; track product.id) {
+
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    <img [src]="product.image" [alt]="product.name">
+
+                    <span class="product-badge bestseller-badge">
+                        BESTSELLER
+                    </span>
+
+                    <button class="wishlist" [class.selected]="isWishlisted(product.id)"
+                        (click)="toggleWishlist(product.id)">
+                        {{ isWishlisted(product.id) ? '♥' : '♡' }}
+                    </button>
+
+                    <button class="quick-add" (click)="addToCart(product)">
+                        ADD TO BAG <span>+</span>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+                    <p class="product-category">{{ product.category }}</p>
+                    <h3>{{ product.name }}</h3>
+                    <p class="product-price">
+                        ₹{{ product.price.toLocaleString('en-IN') }}
+                    </p>
+                </div>
+
+            </article>
+
+            }
+
+        </div>
+
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="story-section" id="story">
+
+        <div class="story-content">
+
+            <p class="eyebrow">OUR HERITAGE · OUR IDENTITY</p>
+
+            <h2>
+                Rooted in culture.<br>
+                <em>Woven with love.</em>
+            </h2>
+
+            <p>
+                A saree is not simply an attire. It is an expression
+                of culture, identity and generations of tradition.
+            </p>
+
+            <p>
+                We celebrate the artistry of Indian textiles,
+                bringing together timeless designs, intricate
+                craftsmanship and contemporary elegance.
+            </p>
+
+            <a href="#contact" class="text-button">
+                KNOW OUR STORY ↗
+            </a>
+
+        </div>
+
+        <div class="story-image">
+            <img src="saree-model.jpg" alt="Traditional Indian handloom weaving">
+        </div>
+
+    </section>
+
+    <!-- PROMOTIONAL BANNER -->
+    <section class="offer-banner">
+
+        <div class="temple-pattern">✳　✦　✳　✦　✳</div>
+
+        <div class="offer-content">
+
+            <p class="eyebrow">A CELEBRATION OF TIMELESS BEAUTY</p>
+
+            <h2>
+                Elegance never<br>
+                goes out of <em>style.</em>
+            </h2>
+
+            <p>
+                Discover a collection created for life's
+                most beautiful moments.
+            </p>
+
+            <a href="#collections" class="light-button">
+                SHOP THE COLLECTION ↗
+            </a>
+
+        </div>
+
+        <div class="temple-pattern bottom-pattern">
+            ✳　✦　✳　✦　✳
+        </div>
+
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonial-section">
+
+        <div class="section-heading centered">
+            <div>
+                <p class="eyebrow">KIND WORDS</p>
+                <h2>Stories from our <em>customers.</em></h2>
+            </div>
+        </div>
+
+        <div class="testimonial-grid">
+
+            @for (review of testimonials; track review.name) {
+
+            <article class="testimonial-card">
+
+                <div class="stars">★★★★★</div>
+
+                <div class="quote-mark">“</div>
+
+                <p>{{ review.text }}</p>
+
+                <div class="testimonial-divider"></div>
+
+                <h3>{{ review.name }}</h3>
+                <span>OUR CUSTOMER</span>
+
+            </article>
+
+            }
+
+        </div>
+
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter-section">
+
+        <p class="eyebrow">A LITTLE NOTE FROM US</p>
+
+        <h2>Stay close to <em>tradition.</em></h2>
+
+        <p>
+            Be the first to discover new collections,
+            special edits and stories from our world.
+        </p>
+
+        <form class="newsletter-form" (submit)="subscribe($event)">
+
+            <input type="email" name="email" placeholder="Enter your email address" [(ngModel)]="email" required>
+
+            <button type="submit">
+                SUBSCRIBE ↗
+            </button>
+
+        </form>
+
+        @if (newsletterMessage) {
+        <p class="subscription-message">
+            {{ newsletterMessage }}
+        </p>
+        }
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <img src="assets/images/logo.png" alt="Brand logo">
+
+                <p>
+                    Celebrating the timeless beauty of Indian
+                    textiles through exquisite sarees and
+                    traditional craftsmanship.
+                </p>
+
+                <div class="social-links">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener">IG</a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener">FB</a>
+                    <a href="https://www.pinterest.com/" target="_blank" rel="noopener">PIN</a>
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>EXPLORE</h3>
+                <a href="#home">Home</a>
+                <a href="#collections">Collections</a>
+                <a href="#new-arrivals">New Arrivals</a>
+                <a href="#bestsellers">Bestsellers</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>INFORMATION</h3>
+                <a href="#story">Our Story</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#contact">Shipping Policy</a>
+                <a href="#contact">Returns & Exchange</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>GET IN TOUCH</h3>
+                <p>Customer Support</p>
+                <a href="mailto:hello@example.com">hello@example.com</a>
+                <p>India</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ALL RIGHTS RESERVED.</p>
+            <p>CRAFTED WITH HERITAGE. WORN WITH PRIDE.</p>
+        </div>
+
+    </footer>
+
+</div>
