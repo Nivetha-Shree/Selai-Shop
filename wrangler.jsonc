@@ -5,6 +5,7 @@
   "workers_dev": true,
   "assets": {
     "directory": "./dist/selai-shop/browser",
+    "not_found_handling": "single-page-application"
   },
   "observability": {
     "logs": {

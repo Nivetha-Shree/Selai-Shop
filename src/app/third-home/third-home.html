@@ -20,11 +20,11 @@
     </button>
 
     <nav class="menu" *ngIf="menuOpen">
-      <a href="/first-home" (click)="toggleMenu()">First Design</a>
-    <a href="/second-home" (click)="toggleMenu()">Second Design</a>
-    <a href="/third-home" (click)="toggleMenu()">Third Design</a>
-    <a href="/fourth-home" (click)="toggleMenu()">Fourth Design</a>
-    <a href="/fifth-home" (click)="toggleMenu()">Fifth Design</a>
+      <a routerLink="/first-home" (click)="toggleMenu()">First Design</a>
+      <a routerLink="/second-home" (click)="toggleMenu()">Second Design</a>
+      <a routerLink="/third-home" (click)="toggleMenu()">Third Design</a>
+      <a routerLink="/fourth-home" (click)="toggleMenu()">Fourth Design</a>
+      <a routerLink="/fifth-home" (click)="toggleMenu()">Fifth Design</a>
       <!-- <a href="#home" (click)="toggleMenu()">Home</a>
       <a href="#collection" (click)="toggleMenu()">Collection</a>
       <a href="#story" (click)="toggleMenu()">Our Story</a> -->
@@ -94,10 +94,7 @@
     <!-- LEFT IMAGE -->
     <div class="collection-image">
 
-      <img
-        src="saree.jpg"
-        alt="Traditional silk saree collection"
-      />
+      <img src="saree.jpg" alt="Traditional silk saree collection" />
 
       <div class="image-details">
         <div>
