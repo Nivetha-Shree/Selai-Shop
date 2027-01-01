@@ -1,7 +1,13 @@
-import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
-interface Saree {
-  id: number;
+import {
+  Component,
+  HostListener,
+  OnInit
+} from '@angular/core';
+
+
+interface Product {
   name: string;
   category: string;
   price: number;
@@ -9,108 +15,162 @@ interface Saree {
   tag?: string;
 }
 
+
 @Component({
-  imports: [],
+  imports: [CommonModule],
   selector: 'app-first-home',
+  standalone: true,
   styleUrl: './first-home.scss',
   templateUrl: './first-home.html',
 })
-export class FirstHome {
-  mobileMenuOpen = false;
-  activeCategory = 'All';
-  wishlist: number[] = [];
-  cartCount = 0;
 
-  categories = [
-    'All',
-    'Kanjivaram',
-    'Banarasi',
-    'Soft Silk',
-    'Organza'
-  ];
 
-  products: Saree[] = [
+export class FirstHome implements OnInit {
+
+  isScrolled = false;
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.isScrolled = window.scrollY > 50;
+  }
+
+  products: Product[] = [
     {
-      id: 1,
-      name: 'The Golden Hour',
-      category: 'Kanjivaram',
-      price: 12500,
-      tag: 'BESTSELLER',
-      image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900&q=85'
+      name: 'Classic Silk Saree',
+      category: 'Traditional Collection',
+      price: 3499,
+      image: '/saree3.jpg',
+      tag: 'BEST SELLER'
     },
     {
-      id: 2,
-      name: 'Royal Blue Dreams',
-      category: 'Banarasi',
-      price: 9800,
-      tag: 'NEW ARRIVAL',
-      image: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=900&q=85'
+      name: 'Elegant Cotton Saree',
+      category: 'Everyday Collection',
+      price: 1899,
+      image: '/saree2.jpg'
     },
     {
-      id: 3,
-      name: 'The Ivory Story',
-      category: 'Organza',
-      price: 7500,
-      image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=900&q=85'
+      name: 'Bridal Silk Saree',
+      category: 'Wedding Collection',
+      price: 5999,
+      image: '/saree8.jpg',
+      tag: 'POPULAR'
     },
     {
-      id: 4,
-      name: 'Midnight Heritage',
-      category: 'Soft Silk',
-      price: 11200,
-      image: 'https://images.unsplash.com/photo-1610189012906-4c8e4e6f2f6b?w=900&q=85'
+      name: 'Designer Saree',
+      category: 'Premium Collection',
+      price: 4299,
+      image: '/saree4.jpg'
     },
     {
-      id: 5,
-      name: 'A Touch of Tradition',
-      category: 'Kanjivaram',
-      price: 14500,
-      image: 'https://images.unsplash.com/photo-1610030469668-8e9f641aaf20?w=900&q=85'
+      name: 'Banarasi Silk Saree',
+      category: 'Exclusive Collection',
+      price: 4999,
+      image: '/saree5.jpg'
     },
     {
-      id: 6,
-      name: 'The Festive Muse',
-      category: 'Banarasi',
-      price: 8900,
-      image: 'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?w=900&q=85'
+      name: 'Premium Party Wear',
+      category: 'Designer Collection',
+      price: 3799,
+      image: '/saree6.jpg'
     }
   ];
 
-  get filteredProducts(): Saree[] {
-    if (this.activeCategory === 'All') {
-      return this.products;
-    }
+  currentIndex = 0;
 
-    return this.products.filter(
-      product => product.category === this.activeCategory
+  visibleCards = 4;
+
+  translateX = 0;
+
+  cardWidth = 0;
+
+  gap = 20;
+
+  ngOnInit(): void {
+    this.updateVisibleCards();
+  }
+
+  get maxIndex(): number {
+    return Math.max(
+      0,
+      this.products.length - this.visibleCards
     );
   }
 
-  selectCategory(category: string): void {
-    this.activeCategory = category;
+  get progressPercentage(): number {
+    return ((this.currentIndex + 1) / (this.maxIndex + 1)) * 100;
   }
 
-  toggleWishlist(id: number): void {
-    if (this.wishlist.includes(id)) {
-      this.wishlist = this.wishlist.filter(item => item !== id);
+  moveProducts(direction: number): void {
+
+    this.currentIndex += direction;
+
+    this.currentIndex = Math.max(
+      0,
+      Math.min(this.currentIndex, this.maxIndex)
+    );
+
+    this.updatePosition();
+  }
+
+  updateVisibleCards(): void {
+
+    const width = window.innerWidth;
+
+    if (width <= 600) {
+      this.visibleCards = 2;
+    } else if (width <= 1000) {
+      this.visibleCards = 3;
     } else {
-      this.wishlist = [...this.wishlist, id];
+      this.visibleCards = 4;
     }
+
+    this.updatePosition();
   }
 
-  isWishlisted(id: number): boolean {
-    return this.wishlist.includes(id);
+  updatePosition(): void {
+
+    const viewport = document.querySelector(
+      '.product-viewport'
+    ) as HTMLElement | null;
+
+    if (!viewport) return;
+
+    const viewportWidth = viewport.clientWidth;
+
+    const gap = window.innerWidth <= 600 ? 12 : 20;
+
+    this.gap = gap;
+
+    this.cardWidth =
+      (viewportWidth - gap * (this.visibleCards - 1))
+      / this.visibleCards;
+
+    this.translateX =
+      this.currentIndex * (this.cardWidth + gap);
   }
 
-  addToBag(): void {
-    this.cartCount++;
+  @HostListener('window:resize')
+  onResize(): void {
+    this.currentIndex = 0;
+    this.updateVisibleCards();
   }
 
-  toggleMenu(): void {
-    this.mobileMenuOpen = !this.mobileMenuOpen;
+
+  menuItems: string[] = [
+    'Home',
+    'About',
+    'Collections',
+    'Contact'
+  ];
+
+  isMenuOpen: boolean = false;
+
+  toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
   }
 
-  closeMenu(): void {
-    this.mobileMenuOpen = false;
+  closeMenu() {
+    this.isMenuOpen = false;
   }
+
 }
